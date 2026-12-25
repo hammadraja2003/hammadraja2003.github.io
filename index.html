@@ -32,6 +32,7 @@ h1{font-size:clamp(3.6rem,11vw,9rem);font-weight:750;line-height:.88;letter-spac
 .btn.full{background:var(--on);color:var(--deep)}
 .btn:hover{background:var(--deep);color:var(--on)}
 .photo{align-self:end;aspect-ratio:4/4.5;background:var(--deep);max-height:36rem;width:100%}
+.intro>.photo{padding:0}
 .photo img{width:100%;height:100%;object-fit:cover;display:block}
 main{max-width:80rem;margin:auto;padding:0 var(--pad)}
 section{padding-top:clamp(3.5rem,8vw,6.5rem);scroll-margin-top:0}
@@ -55,7 +56,7 @@ footer>div{max-width:80rem;margin:auto}
 footer h2{margin-bottom:1rem}
 footer p{max-width:36rem;margin-bottom:1.8rem;font-size:1.15rem}
 @media(max-width:760px){
- .intro{grid-template-columns:1fr;gap:0}.intro>div{padding:1rem 0 2.2rem}
+ .intro{grid-template-columns:1fr;gap:0}.intro>div:first-child{padding:1rem 0 2.2rem}
  .photo{aspect-ratio:1;max-height:none}
  .row{grid-template-columns:1fr}
  .side{padding:1.3rem 0 .5rem 1.25rem;border-left:4px double var(--red)}
