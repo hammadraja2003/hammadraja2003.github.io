@@ -1,0 +1,141 @@
+/* Hammad Ali portfolio.
+   Palette: the carbon-copy bill book. White original, canary, pink and green copies, blue carbon ink. */
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{
+  color-scheme:light;
+  --ink:#1a2580;--deep:#111859;--text:#262b4d;--soft:#565b7c;
+  --white:#fff;--canary:#fbe58a;--pink:#f9cdd6;--green:#c6e8d3;--rule:#c9cde6;
+  --pad:clamp(1.25rem,4.5vw,4.5rem);--gap:clamp(4.5rem,10vw,8.5rem)
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 1.0625rem/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;color:var(--text);background:var(--white)}
+img,svg{display:block;max-width:100%;height:auto}
+a{color:var(--ink);text-underline-offset:.2em;text-decoration-thickness:.08em}
+a:hover{text-decoration-thickness:.16em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+h1,h2,h3{color:var(--ink);line-height:1;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:clamp(2.2rem,5.4vw,4.4rem);font-weight:780;font-stretch:112%;letter-spacing:-.035em}
+h3{font-size:clamp(1.7rem,3vw,2.6rem);font-weight:740;font-stretch:108%}
+p{text-wrap:pretty;max-width:66ch}
+.wrap{max-width:88rem;margin-inline:auto;padding-inline:var(--pad)}
+.skip{position:absolute;left:-99rem;background:var(--ink);color:#fff;padding:.8rem 1.2rem;z-index:9}
+.skip:focus{left:1rem;top:1rem}
+
+/* header */
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.3rem 2rem;padding-block:1.1rem}
+.top a{text-decoration:none;font-weight:600;padding:.55rem 0;display:inline-block}
+.top a:hover{text-decoration:underline}
+.top .name{font-weight:780;font-stretch:112%;font-size:1.15rem}
+.top ul{display:flex;gap:clamp(1rem,2.6vw,2.2rem);list-style:none;padding:0}
+
+/* hero */
+.hero{padding-block:clamp(1.5rem,4vw,3.5rem) var(--gap);overflow:hidden}
+h1{font-size:clamp(2.7rem,8.1vw,7.6rem);font-weight:820;font-stretch:118%;letter-spacing:-.05em;line-height:.93}
+.say{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.6rem 4rem;margin:clamp(1.6rem,3vw,2.6rem) 0 clamp(2.4rem,5vw,4rem)}
+.say p{font-size:clamp(1.12rem,1.5vw,1.35rem);line-height:1.5;max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{font:inherit;font-weight:680;padding:.85rem 1.4rem;border:2px solid var(--ink);border-radius:3px;background:var(--ink);color:#fff;text-decoration:none;cursor:pointer;transition:background .15s,color .15s}
+.btn:hover{background:var(--deep)}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+
+/* the bill book */
+.book{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.7rem,1.2vw,1.1rem);position:relative}
+.sheet{--c:#fff;background:var(--c);color:var(--ink);padding:2rem 1.25rem 1.3rem;min-height:23rem;display:flex;flex-direction:column;position:relative;font-variant-numeric:tabular-nums;
+  -webkit-mask:radial-gradient(circle at 50% 0,#0000 4.5px,#000 5px) 0 0/16px 100% repeat-x;mask:radial-gradient(circle at 50% 0,#0000 4.5px,#000 5px) 0 0/16px 100% repeat-x;
+  transition:transform .9s cubic-bezier(.2,.75,.2,1)}
+.sheet:nth-child(1){z-index:4;box-shadow:inset 0 0 0 2px var(--ink)}
+.sheet:nth-child(2){--c:var(--canary);z-index:3}
+.sheet:nth-child(3){--c:var(--pink);z-index:2}
+.sheet:nth-child(4){--c:var(--green);z-index:1}
+.sheet h2{font-size:1.3rem;letter-spacing:-.01em;font-stretch:105%;margin-bottom:.2rem}
+.sheet small{font-size:.9rem;color:var(--ink);line-height:1.35;display:block;min-height:2.75em}
+.rows{list-style:none;padding:0;margin:1rem 0 auto;border-top:1.5px solid var(--ink)}
+.rows li{display:flex;justify-content:space-between;gap:.8rem;padding:.5rem 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 28%,transparent);line-height:1.35;font-size:.97rem}
+.rows b{font-weight:720;white-space:nowrap}
+.rows i{font-style:normal;color:var(--ink);opacity:.8}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-weight:760;font-size:1.25rem;padding-top:.9rem}
+.sheet .btn{width:100%;margin-top:.9rem}
+.js .book.closed .sheet:nth-child(2){transform:translateX(calc(-100% + .2rem)) rotate(1.2deg)}
+.js .book.closed .sheet:nth-child(3){transform:translateX(calc(-200% + 0rem)) rotate(2.4deg)}
+.js .book.closed .sheet:nth-child(4){transform:translateX(calc(-300% - .4rem)) rotate(3.6deg)}
+.sheet>*{transition:opacity .5s .25s}
+.js .book.closed .sheet:nth-child(n+2)>*{opacity:0}
+.hit{animation:hit .9s ease-out}
+@keyframes hit{0%{background:var(--ink);color:#fff}100%{background:transparent;color:inherit}}
+.note{margin-top:1rem;color:var(--soft);font-size:.95rem}
+
+/* projects */
+.sec-head{margin-bottom:clamp(2rem,4vw,3.5rem)}
+.sec-head p{margin-top:1.1rem;font-size:1.15rem}
+.case{padding-block:clamp(2.6rem,6vw,5.5rem)}
+.canary{background:var(--canary)}.pink{background:var(--pink)}.green{background:var(--green)}
+.canary p,.pink p,.green p,.canary li,.pink li,.green li,.canary dd,.pink dd,.green dd{color:var(--deep)}
+.kind{font-weight:640;color:var(--ink);margin-bottom:.8rem}
+.shot{border:2px solid var(--ink);background:#fff}
+.shot img{width:100%}
+figcaption{font-size:.92rem;margin-top:.6rem;color:inherit}
+.case-grid{display:grid;grid-template-columns:1fr 1.45fr;gap:clamp(1.6rem,4vw,4.5rem);align-items:start}
+.case-grid.flip{grid-template-columns:1.45fr 1fr}
+.case-grid.flip>figure{order:-1}
+.case h3+p{margin-top:1.1rem;font-size:1.13rem}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem clamp(1.2rem,2.5vw,2.6rem);margin-top:clamp(1.8rem,4vw,3.2rem);padding-top:1.4rem;border-top:2px solid var(--ink)}
+.facts.two{grid-template-columns:1fr 1fr}
+dt{font-weight:720;color:var(--ink);margin-bottom:.35rem}
+dd{margin:0;line-height:1.55}
+.go{display:inline-block;margin-top:1.3rem;font-weight:700}
+.facts.three{grid-template-columns:repeat(3,1fr)}
+.shot svg{width:100%}
+
+/* archive */
+.arch{border-top:2px solid var(--ink);list-style:none;padding:0}
+.arch li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) minmax(0,1.1fr);gap:.4rem clamp(1.2rem,3vw,3rem);padding:1.4rem 0;border-bottom:1px solid var(--rule)}
+.arch h3{font-size:1.3rem;font-stretch:104%;letter-spacing:-.01em;line-height:1.2}
+.arch span{color:var(--soft)}
+.arch .go{margin-top:.4rem}
+
+/* skills, approach, about */
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(2rem,5vw,5rem)}
+.skills div{padding:1.5rem 0;border-top:1px solid var(--rule)}
+.skills dt{font-size:1.3rem;font-stretch:104%}
+.skills em{font-style:normal;display:block;margin-top:.5rem;color:var(--soft)}
+.block{padding-top:var(--gap)}
+.how{columns:2;column-gap:clamp(2rem,5vw,5rem);list-style:none;padding:0}
+.how li{break-inside:avoid;padding-bottom:2rem}
+.how h3{font-size:1.4rem;font-stretch:104%;letter-spacing:-.01em;line-height:1.15;margin-bottom:.5rem}
+.about{display:grid;grid-template-columns:minmax(0,20rem) 1fr;gap:clamp(1.8rem,5vw,5rem);align-items:start}
+.about img{width:100%;border:2px solid var(--ink)}
+.about h2{margin-bottom:1.4rem}
+.about p+p{margin-top:1rem}
+.about .lead{font-size:1.25rem;line-height:1.5}
+.jobs{margin-top:2.2rem;border-top:2px solid var(--ink)}
+.jobs div{display:grid;grid-template-columns:minmax(0,13rem) 1fr;gap:.2rem 2rem;padding:1rem 0;border-bottom:1px solid var(--rule)}
+
+/* contact */
+.contact{background:var(--ink);margin-top:var(--gap);padding-block:clamp(3.5rem,8vw,7rem) 2rem}
+.contact h2,.contact p,.contact a{color:#fff}
+.contact :focus-visible{outline-color:#fff}
+.contact .ask{margin-top:1.3rem;font-size:1.2rem}
+.big{list-style:none;padding:0;margin:2.6rem 0 clamp(3rem,7vw,6rem)}
+.big a{font-size:clamp(1.35rem,3.6vw,2.9rem);font-weight:740;font-stretch:108%;letter-spacing:-.025em;line-height:1.5;overflow-wrap:anywhere}
+.contact footer{border-top:1px solid #ffffff55;padding-top:1.3rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem}
+
+@media(max-width:1020px){
+  .book{grid-template-columns:1fr 1fr}
+  .js .book.closed .sheet{transform:none!important}
+  .sheet{min-height:0}
+  .case-grid,.case-grid.flip{grid-template-columns:1fr}
+  .case-grid.flip>figure{order:0}
+  .facts,.facts.three{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+  .book,.skills,.facts,.facts.two,.facts.three,.about{grid-template-columns:1fr}
+  .sheet small{min-height:0}
+  .how{columns:1}
+  .arch li,.jobs div{grid-template-columns:1fr}
+  .about img{max-width:15rem}
+  .top ul{gap:1.1rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sheet,.sheet>*,.btn{transition:none}.hit{animation:none}}
