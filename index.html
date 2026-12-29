@@ -1,206 +1,418 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!--
+  HAMMAD ALI: STORY PORTFOLIO
+  Everything is in this one file: styles first, then the page, then the script.
+
+  WHERE TO EDIT (search for the words in capitals)
+    PROFILE IMAGE   your photo in the hero
+    SECOND PHOTO    the red scanner beam section
+    PROJECTS        one <article class="card"> for each project, with a blank one to copy
+    SOCIAL LINKS    the icon row in the contact section
+    CHAPTERS        the four story steps that drive the moving paper slips
+-->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hammad Ali | Full-stack developer, Laravel and business systems</title>
-<meta name="description" content="Hammad Ali is a full-stack developer in Islamabad who builds multi-tenant business software: point of sale, tax invoicing, accounting and academy management.">
+<title>Hammad Ali | Full stack developer, Laravel and business systems</title>
+<meta name="description" content="Hammad Ali is a full stack developer in Islamabad who builds business software for shops, tax invoicing, accounting and academies.">
 <link rel="canonical" href="https://hammadraja2003.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hammadraja2003.github.io/">
-<meta property="og:title" content="Hammad Ali, full-stack developer">
-<meta property="og:description" content="Software for the counter, the ledger and the classroom.">
+<meta property="og:title" content="Hammad Ali, full stack developer">
+<meta property="og:description" content="Scattered records, made into one working system.">
 <meta property="og:image" content="https://hammadraja2003.github.io/assets/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1a2580">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23c6e8d3' d='M12 10h18v20H12z'/%3E%3Cpath fill='%23fbe58a' d='M7 6h18v20H7z'/%3E%3Cpath fill='%231a2580' d='M2 2h18v20H2z'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css">
 <script>document.documentElement.classList.add('js')</script>
-<script src="assets/main.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Hammad Ali","jobTitle":"Full-stack developer","url":"https://hammadraja2003.github.io/","image":"https://hammadraja2003.github.io/assets/hammad.webp","address":{"@type":"PostalAddress","addressLocality":"Islamabad","addressCountry":"PK"},"sameAs":["https://github.com/hammadraja2003","https://twitter.com/hammadali2003"],"knowsAbout":["Laravel","PHP","MySQL","Multi-tenant SaaS","Point of sale","Digital invoicing"]}</script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Hammad Ali","jobTitle":"Full-stack developer","url":"https://hammadraja2003.github.io/","image":"https://hammadraja2003.github.io/assets/portrait.webp","address":{"@type":"PostalAddress","addressLocality":"Islamabad","addressCountry":"PK"},"sameAs":["https://github.com/hammadraja2003","https://twitter.com/hammadali2003"],"knowsAbout":["Laravel","PHP","MySQL","Multi-tenant SaaS","Point of sale","Digital invoicing"]}</script>
+
+<style>
+/* ---------- Tokens: the carbon copy bill book ---------- */
+@font-face{font-family:Archivo;src:url(assets/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{
+  color-scheme:light;
+  --ink:#1a2580;--deep:#111859;--text:#262b4d;--soft:#565b7c;
+  --white:#fff;--canary:#fbe58a;--pink:#f9cdd6;--green:#c6e8d3;--wash:#e9ebf7;--rule:#c9cde6;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --pad:24px
+}
+@media(min-width:768px){:root{--pad:48px}}
+@media(min-width:1280px){:root{--pad:80px}}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{font:400 1rem/1.5rem Archivo,sans-serif;color:var(--text);background:var(--white)}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+ul{list-style:none;padding:0}
+a{color:inherit}
+h1,h2,h3{color:var(--ink);font-weight:700;font-stretch:112%;letter-spacing:-.03em;text-wrap:balance}
+p,dd{text-wrap:pretty}
+dd{margin:0}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:4px}
+.on-ink :focus-visible{outline-color:var(--canary)}
+.wrap{width:100%;max-width:1440px;margin-inline:auto;padding-inline:var(--pad)}
+.skip{position:absolute;left:-999px;top:16px;z-index:30;background:var(--white);color:var(--ink);padding:8px 12px;border-radius:8px}
+.skip:focus{left:16px}
+.icon{width:24px;height:24px;fill:currentColor;flex:none}
+.h2{font-size:2.25rem;line-height:2.5rem}
+.lead{font-size:1.125rem;line-height:1.75rem}
+@media(min-width:768px){.h2{font-size:3rem;line-height:1}}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:12px;font-weight:600;text-decoration:none;background:var(--canary);color:var(--deep);transition:background-color .3s var(--ease),transform .5s var(--ease)}
+.btn:hover{background:var(--white);transform:translateY(-2px)}
+.btn:active{transform:scale(.98)}
+.btn .icon{transition:transform .5s var(--ease)}
+.btn:hover .icon{transform:translate(2px,-2px)}
+
+/* ---------- Navigation ---------- */
+.nav{position:fixed;z-index:20;top:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:32px;padding:8px 8px 8px 24px;border-radius:16px;background:rgb(255 255 255/.82);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 8px 32px rgb(17 24 89/.16);color:var(--ink);white-space:nowrap}
+.nav a{text-decoration:none}
+.brand{font-weight:700;font-stretch:112%}
+.links{display:flex;gap:4px}
+.links a{display:block;padding:8px 12px;border-radius:8px;font-size:.875rem;line-height:1.25rem;font-weight:600;transition:background-color .3s var(--ease)}
+.links a:hover{background:var(--wash)}
+.links a[aria-current]{background:var(--ink);color:var(--white)}
+.toggle{display:none}
+@media(max-width:767px){
+  .nav{width:calc(100% - 32px);justify-content:space-between}
+  .toggle{display:grid;place-items:center;position:relative;z-index:2;width:40px;height:40px;border:0;border-radius:8px;background:var(--ink);cursor:pointer}
+  .toggle i{grid-area:1/1;width:16px;height:2px;background:var(--white);transition:transform .5s var(--ease)}
+  .toggle i:first-child{transform:translateY(-4px)}.toggle i:last-child{transform:translateY(4px)}
+  .open .toggle i:first-child{transform:rotate(45deg)}.open .toggle i:last-child{transform:rotate(-45deg)}
+  .brand{position:relative;z-index:2}
+  .links{position:absolute;top:-16px;left:-17px;width:calc(100vw + 2px);height:100dvh;flex-direction:column;justify-content:center;gap:8px;padding:24px;background:var(--white);visibility:hidden;opacity:0;transition:opacity .3s var(--ease),visibility .3s}
+  .open .links{visibility:visible;opacity:1}
+  .links a{font-size:2.25rem;line-height:2.5rem;font-weight:700;font-stretch:112%;letter-spacing:-.03em}
+  .links li{opacity:0;transform:translateY(24px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+  .open .links li{opacity:1;transform:none;transition-delay:calc(var(--i)*60ms)}
+}
+
+/* ---------- Stage: hero and story share one moving canvas ---------- */
+.stage{position:relative;background:var(--ink);color:var(--white)}
+.stage h1,.stage h2{color:var(--white)}
+.sky{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
+.sky canvas{display:block;width:100%;height:100%}
+.acts{position:relative;margin-top:-100vh;margin-top:-100lvh;pointer-events:none}
+.acts a,.acts p,.acts h1,.acts h2,.photo{pointer-events:auto}
+
+.hero{min-height:100vh;min-height:100svh;display:grid;align-items:center;gap:40px;padding-block:112px 64px}
+.hero h1{font-size:1.875rem;line-height:2.25rem;max-width:680px}
+.hero .lead{max-width:520px;margin-top:24px}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:32px}
+.cta .text{font-weight:600;text-underline-offset:4px}
+.cta .text:hover{text-decoration-thickness:2px}
+/* the photo sits on a torn off bill, perforated along the top */
+.photo{position:relative;width:min(240px,70vw);filter:drop-shadow(0 24px 32px rgb(8 12 50/.4));transition:transform .8s var(--ease)}
+.photo:hover{transform:rotate(-1deg) translateY(-4px)}
+.bill{background:var(--white);padding:24px 16px 16px;
+  -webkit-mask:radial-gradient(circle at 50% 0,#0000 4.5px,#000 5px) 0 0/16px 100% repeat-x;mask:radial-gradient(circle at 50% 0,#0000 4.5px,#000 5px) 0 0/16px 100% repeat-x}
+.frame{aspect-ratio:4/5;background:var(--green);display:grid;place-items:center;color:var(--ink);font-weight:600;overflow:hidden}
+.frame>*{grid-area:1/1}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.bill p{display:flex;justify-content:space-between;gap:16px;margin-top:12px;color:var(--ink);font-size:.875rem;line-height:1.25rem}
+.bill b{font-weight:700}
+@media(min-width:430px){.hero h1{font-size:2.25rem;line-height:2.5rem}}
+@media(min-width:640px){.hero h1{font-size:3rem;line-height:1}}
+@media(min-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr) auto;gap:64px}
+  .photo{width:min(384px,30vw,52vh);margin-right:4vw}
+}
+@media(min-width:1180px){.hero h1{font-size:3.75rem}}
+
+/* the opening: each line of the headline rises out of its own slot */
+.line{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.line>span{display:block}
+@media(prefers-reduced-motion:no-preference){
+  .line>span{animation:rise 1s var(--ease) both;animation-delay:calc(.15s + var(--i)*.12s)}
+  .hero .lead,.cta{animation:lift .9s var(--ease) .55s both}
+  .cta{animation-delay:.7s}
+  .photo{animation:drop 1.1s var(--ease) .3s both}
+}
+@keyframes rise{from{transform:translateY(110%)}}
+@keyframes lift{from{opacity:0;transform:translateY(24px)}}
+@keyframes drop{from{opacity:0;transform:translateY(-48px) rotate(5deg)}}
+
+.step{min-height:140vh;display:flex;align-items:flex-end;padding-bottom:12vh}
+.step>div{max-width:480px;will-change:opacity}
+.step:last-child{margin-bottom:24vh}
+#story{scroll-margin-top:-48vh}
+.step p{margin-top:16px}
+@media(min-width:900px){
+  .step{align-items:center;padding-bottom:0}
+  .step>div{max-width:min(520px,37vw)}
+  #story{scroll-margin-top:-20vh}
+}
+
+/* ---------- Projects: copies that stack as you scroll ---------- */
+.projects{background:var(--wash);padding-block:96px}
+.head{max-width:680px;margin-bottom:48px}
+.head p{margin-top:16px}
+.stack{display:grid;gap:32px}
+.card{background:var(--c,var(--white));border-radius:24px;padding:24px;display:grid;gap:32px;color:var(--deep);box-shadow:0 -8px 32px rgb(17 24 89/.1)}
+.canary{--c:var(--canary)}.pink{--c:var(--pink)}.green{--c:var(--green)}
+.kind{font-size:.875rem;line-height:1.25rem;font-weight:600;color:var(--ink)}
+.card h3{font-size:1.875rem;line-height:2.25rem;margin-top:8px}
+.card h3+p{margin-top:16px}
+.card dl{display:grid;gap:16px;margin-top:24px}
+.card dt{font-weight:700;color:var(--ink)}
+.tech{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.tech li{padding:4px 12px;border-radius:8px;background:rgb(26 37 128/.09);color:var(--ink);font-size:.875rem;line-height:1.25rem;font-weight:500}
+.go{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:8px 12px;border-radius:12px;background:var(--ink);color:var(--white);font-weight:600;text-decoration:none;transition:background-color .3s var(--ease),transform .5s var(--ease)}
+.go:hover{background:var(--deep);transform:translateY(-2px)}
+.go:active{transform:scale(.98)}
+.go .icon{width:16px;height:16px;transition:transform .5s var(--ease)}
+.go:hover .icon{transform:translate(2px,-2px)}
+.shot{border-radius:12px;overflow:hidden;background:var(--white);box-shadow:0 0 0 1px rgb(26 37 128/.16)}
+.shot img,.shot svg{width:100%;transition:transform .8s var(--ease)}
+.card:hover .shot img{transform:scale(1.03)}
+figcaption{margin-top:12px;font-size:.875rem;line-height:1.25rem}
+@media(min-width:1024px){
+  .card{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:64px;padding:48px;align-items:center;min-height:560px}
+  .card h3{font-size:2.25rem;line-height:2.5rem}
+}
+/* only stack when a whole card fits on the screen */
+@media(min-width:1024px) and (min-height:760px){
+  .card{position:sticky;top:calc(88px + var(--n)*12px)}
+  .stack{gap:96px}
+}
+
+.more{margin-top:96px}
+.more ul{display:grid;gap:40px 48px;margin-top:40px}
+.more h3{font-size:1.25rem;line-height:1.75rem;letter-spacing:-.01em}
+.more p{margin-top:8px}
+.more span{display:block;margin-top:8px;font-size:.875rem;line-height:1.25rem;color:var(--soft)}
+@media(min-width:640px){.more ul{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.more ul{grid-template-columns:repeat(3,1fr)}}
+
+/* ---------- Tagline: the scanner beam ----------
+   The red line in the photo carries on across the whole screen, like a barcode scanner. */
+.scan{--shot:min(100vw,560px);position:relative;overflow:hidden;background:#07090d;color:var(--white);padding-bottom:96px}
+.scan .face{position:relative;width:var(--shot);margin-inline:auto}
+.scan .face img{width:100%;-webkit-mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000),linear-gradient(#0000,#000 10%,#000 78%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000),linear-gradient(#0000,#000 10%,#000 78%,#0000);mask-composite:intersect}
+/* 39.8% is the height of the line in the photo. The two halves meet the photo at the ears. */
+.beam{position:absolute;top:39.8%;width:100vw;height:calc(var(--shot)*.028);margin-top:calc(var(--shot)*-.014);border-radius:99px;background:#ff4a40;box-shadow:0 0 24px 4px rgb(255 20 20/.55);transition:transform 1.2s var(--ease) .2s}
+.beam.l{right:79%;transform-origin:100% 50%}.beam.r{left:79%;transform-origin:0 50%}
+.js .beam{transform:scaleX(0)}.js .face.in .beam{transform:none}
+.scan p{max-width:680px;font-size:1.875rem;line-height:2.25rem;font-weight:700;font-stretch:112%;letter-spacing:-.03em;text-wrap:pretty}
+@media(min-width:1024px){
+  .scan{--shot:min(52vw,760px);padding-bottom:0}
+  .scan .face{margin-right:max(0px,(100vw - 1440px)/2)}
+  .scan .wrap{position:absolute;inset:auto 0 0;top:calc(var(--shot)*1.3333*.46)}
+  .scan p{max-width:44vw}
+}
+@media(min-width:1280px){.scan p{font-size:2.25rem;line-height:2.5rem;max-width:600px}}
+.word{transition:opacity .6s var(--ease)}
+.js .word{opacity:.3}.js .word.on{opacity:1}
+
+/* ---------- About ---------- */
+.about{padding-block:96px;display:grid;gap:64px}
+.about dl{display:grid;gap:32px;margin-top:40px}
+.about dt{font-size:1.25rem;line-height:1.75rem;font-weight:700;color:var(--ink);margin-bottom:4px}
+@media(min-width:900px){.about{grid-template-columns:1fr 1.4fr;gap:96px}.skills dl{grid-template-columns:1fr 1fr;gap:40px 48px}}
+
+/* ---------- Contact ---------- */
+.contact{background:var(--ink);color:var(--white);padding-block:96px 32px}
+.contact h2{color:var(--white);max-width:680px}
+.contact .lead{max-width:560px;margin:24px 0 32px}
+.social{display:flex;flex-wrap:wrap;gap:12px;margin-top:64px}
+.social a{position:relative;display:grid;place-items:center;width:64px;height:64px;border-radius:16px;background:rgb(255 255 255/.12);transition:background-color .3s var(--ease),color .3s var(--ease),transform .5s var(--ease)}
+.social a:hover{background:var(--tint,var(--canary));color:var(--deep);transform:translateY(-4px)}
+.social a:active{transform:scale(.98)}
+.social li:nth-child(3n+2) a{--tint:var(--pink)}.social li:nth-child(3n) a{--tint:var(--green)}
+.contact footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;margin-top:96px;font-size:.875rem;line-height:1.25rem}
+.contact footer a{text-underline-offset:4px}
+
+/* ---------- Scroll reveal ---------- */
+@media(prefers-reduced-motion:no-preference){
+  .js .reveal{opacity:0;transform:translateY(32px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .js .reveal.in{opacity:1;transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important}
+}
+</style>
 </head>
+
 <body>
+<!-- Icons: Phosphor. Use one with <svg class="icon"><use href="#i-github"/></svg> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-github" viewBox="0 0 256 256"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 256 256"><path d="M214.75,211.71l-62.6-98.38,61.77-67.95a8,8,0,0,0-11.84-10.76L143.24,99.34,102.75,35.71A8,8,0,0,0,96,32H48a8,8,0,0,0-6.75,12.3l62.6,98.37-61.77,68a8,8,0,1,0,11.84,10.76l58.84-64.72,40.49,63.63A8,8,0,0,0,160,224h48a8,8,0,0,0,6.75-12.29ZM164.39,208,62.57,48h29L193.43,208Z"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 256 256"><path d="M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.61-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 256 256"><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 256 256"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></symbol>
+</defs></svg>
+
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap top">
-  <a class="name" href="#main">Hammad Ali</a>
-  <nav aria-label="Main"><ul>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul></nav>
-</header>
+
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="#top">Hammad Ali</a>
+  <ul class="links" id="links">
+    <li style="--i:1"><a href="#story">Story</a></li>
+    <li style="--i:2"><a href="#projects">Projects</a></li>
+    <li style="--i:3"><a href="#about">About</a></li>
+    <li style="--i:4"><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
+</nav>
 
 <main id="main">
-<section class="hero wrap">
-  <h1>Software for the counter, the ledger and the classroom.</h1>
-  <div class="say">
-    <p>I’m Hammad Ali, a full-stack developer in Islamabad. I design and build multi-tenant business systems in PHP and Laravel, from the database to the screen a cashier or teacher uses all day.</p>
-    <div class="cta"><a class="btn" href="#projects">See the projects</a><a class="btn line" href="#contact">Contact me</a></div>
+<div class="stage on-ink" id="top">
+  <div class="sky" aria-hidden="true"><canvas></canvas></div>
+
+  <div class="acts">
+    <section class="hero wrap act">
+      <div>
+        <h1>
+          <span class="line" style="--i:0"><span>Scattered records,</span></span>
+          <span class="line" style="--i:1"><span>made into one</span></span>
+          <span class="line" style="--i:2"><span>working system.</span></span>
+        </h1>
+        <p class="lead">I’m Hammad Ali, a full stack developer in Islamabad. I build billing, stock, tax and academy software in Laravel, from the database to the screen a cashier or teacher uses all day.</p>
+        <div class="cta">
+          <a class="btn" href="#projects">See the projects</a>
+          <a class="text" href="#story">Follow the story</a>
+        </div>
+      </div>
+
+      <div class="photo"><div class="bill">
+        <!-- PROFILE IMAGE: replace assets/portrait.webp with your own file (portrait shape,
+             about 800 by 1000 pixels), or change the src below. If the file is missing,
+             the green "Your photo" placeholder shows instead. -->
+        <div class="frame">
+          <span aria-hidden="true">Your photo</span>
+          <img src="assets/portrait.webp" width="800" height="1000" alt="Portrait of Hammad Ali" onerror="this.remove()">
+        </div>
+        <p><b>Hammad Ali</b><span>Islamabad</span></p>
+      </div></div>
+    </section>
+
+    <!-- CHAPTERS: the text here pairs with the shapes in the script, in the same order:
+         piles, ledger, rooms, timetable -->
+    <div id="story">
+      <section class="step wrap act"><div>
+        <h2 class="h2">It starts as paper in three places.</h2>
+        <p class="lead">Stock in a register, customer credit in a notebook, tax invoices somewhere else. At the end of the month, nothing matches.</p>
+      </div></section>
+      <section class="step wrap act"><div>
+        <h2 class="h2">One sale should reach every record.</h2>
+        <p class="lead">So I build systems where a single bill updates the stock, the ledger and the tax invoice together. Nobody writes it down twice.</p>
+      </div></section>
+      <section class="step wrap act"><div>
+        <h2 class="h2">Every business gets its own room.</h2>
+        <p class="lead">The code is shared, the data is not. Each customer has a separate database, with their own settings, roles and package.</p>
+      </div></section>
+      <section class="step wrap act"><div>
+        <h2 class="h2">The same order works in a classroom.</h2>
+        <p class="lead">Enquiries, trial classes, attendance and fees were scattered too. Now one timetable follows a student from the first message.</p>
+      </div></section>
+    </div>
   </div>
+</div>
 
-  <div class="book">
-    <div class="sheet">
-      <h2 data-k="no">Bill 1042</h2><small>At the shop counter</small>
-      <ul class="rows">
-        <li><span>Air filter, 2</span><b>Rs 820</b></li>
-        <li><span>Brake pads, 1</span><b>Rs 670</b></li>
-        <li><span>Engine oil, 4</span><b>Rs 3,600</b></li>
-        <li><span>Sales tax</span><b>Rs 916</b></li>
-      </ul>
-      <div class="total"><span>Total</span><span>Rs 6,006</span></div>
-      <button class="btn" type="button" data-k="sell">Ring up this sale</button>
+<section class="projects" id="projects" aria-labelledby="p-h">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2 class="h2" id="p-h">What came out of it</h2>
+      <p class="lead">Six products I have built, run or worked on, then a list of the rest.</p>
     </div>
-    <div class="sheet">
-      <h2>Stock</h2><small>Every item sold leaves the shelf count</small>
-      <ul class="rows">
-        <li><span>Air filter</span><b data-k="filter">24 left</b></li>
-        <li><span>Brake pads</span><b data-k="pads">15 left</b></li>
-        <li><span>Engine oil</span><b data-k="oil">32 left</b></li>
-      </ul>
-    </div>
-    <div class="sheet">
-      <h2>Ledger</h2><small>Double entry, so both sides always balance</small>
-      <ul class="rows">
-        <li><span>Cash <i>debit</i></span><b data-k="cash">Rs 0</b></li>
-        <li><span>Sales <i>credit</i></span><b data-k="sales">Rs 0</b></li>
-        <li><span>Sales tax <i>credit</i></span><b data-k="tax">Rs 0</b></li>
-        <li><span>Cost of goods <i>debit</i></span><b data-k="cogs">Rs 0</b></li>
-        <li><span>Inventory <i>credit</i></span><b data-k="inv">Rs 0</b></li>
-      </ul>
-    </div>
-    <div class="sheet">
-      <h2>Tax invoice</h2><small>Checked first, then posted</small>
-      <ul class="rows">
-        <li><span>Invoice</span><b data-k="ino">None yet</b></li>
-        <li><span>Status</span><b data-k="status">Waiting</b></li>
-        <li><span>Posted today</span><b data-k="count">0</b></li>
-      </ul>
-    </div>
-    <span class="skip" data-k="live" aria-live="polite"></span>
-  </div>
-  <p class="note">This is the kind of system I build. Ring up the sale and watch it reach every record. The figures are made up.</p>
-</section>
 
-<section id="projects" aria-labelledby="p-h">
-  <div class="wrap sec-head">
-    <h2 id="p-h">Projects</h2>
-    <p>Six products I have built, run or worked on, then a list of the rest.</p>
-  </div>
+    <!-- PROJECTS: copy this block to add one. --n is its place in the stack, from 0.
+         Add canary, pink or green after "card" for a coloured sheet.
 
-  <article class="case canary"><div class="wrap">
-    <div class="case-grid">
-      <div>
-        <p class="kind">Point of sale and business management</p>
-        <h3>eHisabKitab POS</h3>
-        <p>One browser-based system for billing, stock, accounts, staff and tax invoicing, used by auto parts shops, motorcycle showrooms, a café and a mobile accessories dealer in Pakistan.</p>
-        <a class="go" href="https://ehisabkitab.com">Visit ehisabkitab.com</a>
-      </div>
-      <figure><div class="shot"><img src="assets/ehisabkitab.webp" width="1374" height="690" alt="Home page of the eHisabKitab website, headed FBR POS software for shops, showrooms and restaurants in Pakistan" loading="lazy"></div><figcaption>The product website, which I also built.</figcaption></figure>
-    </div>
-    <dl class="facts">
-      <div><dt>The problem</dt><dd>Shops kept stock in a register, customer credit in a notebook and tax invoices somewhere else, so nothing matched at the end of the month.</dd></div>
-      <div><dt>What it does</dt><dd>Four price tiers, multi-store stock, customer and supplier ledgers, payroll, restaurant tables and kitchen, online store sync and courier booking. Sales post to FBR Digital Invoicing from the same bill.</dd></div>
-      <div><dt>My part</dt><dd>My own product. I lead its development, from the multi-tenant architecture to the modules for vehicle showrooms, manufacturing, investors, couriers and WhatsApp.</dd></div>
-      <div><dt>Built with</dt><dd>Laravel 10, PHP 8.3, MySQL with a separate database for each business, Shopify and WooCommerce, Leopards, PostEx and TCS.</dd></div>
-    </dl>
-  </div></article>
+      <article class="card green" style="--n:6">
+        <div>
+          <p class="kind">Type of project</p>
+          <h3>Project title</h3>
+          <p>What it is and who uses it.</p>
+          <dl><div><dt>My part</dt><dd>What you did.</dd></div></dl>
+          <ul class="tech"><li>Laravel</li><li>MySQL</li></ul>
+          <a class="go" href="https://example.com">Visit example.com<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <figure><div class="shot"><img src="assets/file.webp" width="1376" height="800" alt="What the picture shows" loading="lazy"></div></figure>
+      </article>
+    -->
+    <div class="stack">
+      <article class="card canary" style="--n:0">
+        <div>
+          <p class="kind">Point of sale and business management</p>
+          <h3>eHisabKitab POS</h3>
+          <p>One system for billing, stock, accounts, staff and tax invoicing, used by auto parts shops, motorcycle showrooms, a café and a mobile accessories dealer in Pakistan.</p>
+          <dl><div><dt>My part</dt><dd>My own product. I lead its development, from the architecture to the modules for showrooms, manufacturing, couriers and WhatsApp.</dd></div></dl>
+          <ul class="tech"><li>Laravel 10</li><li>PHP 8.3</li><li>MySQL</li><li>Shopify</li><li>WooCommerce</li></ul>
+          <a class="go" href="https://ehisabkitab.com">Visit ehisabkitab.com<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <figure><div class="shot"><img src="assets/ehisabkitab.webp" width="1374" height="690" alt="Home page of the eHisabKitab website, headed FBR POS software for shops, showrooms and restaurants in Pakistan" loading="lazy"></div><figcaption>The product website, which I also built.</figcaption></figure>
+      </article>
 
-  <article class="case"><div class="wrap">
-    <div class="case-grid flip">
-      <div>
-        <p class="kind">Tax and compliance</p>
-        <h3>eHisabKitab e-Invoicing</h3>
-        <p>A focused web app for businesses that only need to create sales tax invoices and post them to FBR Digital Invoicing.</p>
-        <a class="go" href="https://fbr.ehisabkitab.com">Open the sign-in page</a>
-        <dl class="facts two">
-          <div><dt>The problem</dt><dd>One wrong tax code gets an invoice rejected, and staff often cannot tell why.</dd></div>
-          <div><dt>What it does</dt><dd>Checks each invoice with FBR before posting, records the reason for any failure, and keeps an audit trail that shows if a record was altered.</dd></div>
-          <div><dt>My part</dt><dd>My own product. I develop and run it, including the setup of new businesses and their packages.</dd></div>
-          <div><dt>Built with</dt><dd>Laravel 12, MySQL, a REST API, two-factor sign-in, Tailwind and Alpine.</dd></div>
-        </dl>
-      </div>
-      <figure><div class="shot"><img src="assets/einvoicing.webp" width="1389" height="805" alt="Sign-in page of eHisabKitab e-Invoicing with a sample invoice marked as posted" loading="lazy"></div><figcaption>The live sign-in page. The invoice on it is a sample.</figcaption></figure>
-    </div>
-  </div></article>
+      <article class="card" style="--n:1">
+        <div>
+          <p class="kind">Tax and compliance</p>
+          <h3>eHisabKitab e-Invoicing</h3>
+          <p>One wrong tax code gets an invoice rejected. This app checks each invoice with FBR before posting it, and records the reason for any failure.</p>
+          <dl><div><dt>My part</dt><dd>My own product. I develop and run it, including the setup of new businesses and their packages.</dd></div></dl>
+          <ul class="tech"><li>Laravel 12</li><li>MySQL</li><li>REST API</li><li>Tailwind</li><li>Alpine</li></ul>
+          <a class="go" href="https://fbr.ehisabkitab.com">Open the login page<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <figure><div class="shot"><img src="assets/einvoicing.webp" width="1389" height="805" alt="Login page of eHisabKitab e-Invoicing with a sample invoice marked as posted" loading="lazy"></div><figcaption>The live login page. The invoice on it is a sample.</figcaption></figure>
+      </article>
 
-  <article class="case green"><div class="wrap">
-    <div class="case-grid">
-      <div>
-        <p class="kind">Education platform</p>
-        <h3>eMaktab, also called Q-LMS</h3>
-        <p>An academy management system that follows a student from the first enquiry to the trial class, the timetable, attendance and fees.</p>
-      </div>
-      <figure><div class="shot"><img src="assets/emaktab.webp" width="1376" height="800" alt="eMaktab sign-in page with separate tabs for staff, teachers and students" loading="lazy"></div><figcaption>Staff, teachers and students each have their own sign-in.</figcaption></figure>
-    </div>
-    <dl class="facts">
-      <div><dt>The problem</dt><dd>Online academies run on scattered WhatsApp chats, spreadsheets and meeting links, and enquiries get lost between them.</dd></div>
-      <div><dt>What it does</dt><dd>Timetables with Google Meet links, attendance, lesson progress, fee ledgers and teacher pay, next to a shared WhatsApp inbox, lead pipeline and follow-ups.</dd></div>
-      <div><dt>My part</dt><dd>I designed the system and wrote almost all of it, including the rules that decide when a message may be sent and the link to Meta’s advertising API.</dd></div>
-      <div><dt>Built with</dt><dd>Laravel 13, Livewire, MySQL with a database for each academy, Google Calendar, WhatsApp and Meta APIs, automated tests and GitHub Actions.</dd></div>
-    </dl>
-  </div></article>
+      <article class="card green" style="--n:2">
+        <div>
+          <p class="kind">Education platform</p>
+          <h3>eMaktab, also called Q‑LMS</h3>
+          <p>An academy system that follows a student from the first enquiry to the trial class, the timetable, attendance and fees, next to a shared WhatsApp inbox.</p>
+          <dl><div><dt>My part</dt><dd>I designed the system and wrote almost all of it, including the rules that decide when a message may be sent.</dd></div></dl>
+          <ul class="tech"><li>Laravel 13</li><li>Livewire</li><li>MySQL</li><li>Google Calendar</li><li>WhatsApp and Meta APIs</li></ul>
+        </div>
+        <figure><div class="shot"><img src="assets/emaktab.webp" width="1376" height="800" alt="eMaktab login page with separate tabs for staff, teachers and students" loading="lazy"></div><figcaption>Staff, teachers and students each have their own login.</figcaption></figure>
+      </article>
 
-  <article class="case"><div class="wrap">
-    <div class="case-grid flip">
-      <div>
-        <p class="kind">Online academy</p>
-        <h3>Siraat-e-Quran</h3>
-        <p>The website of the online Quran academy I run. It explains the courses, brings in trial bookings and has pages for the countries our students live in.</p>
-        <a class="go" href="https://siraatequran.com">Visit siraatequran.com</a>
-        <dl class="facts two">
-          <div><dt>What it does</dt><dd>Course and country pages, a blog with its own admin, consent-based tracking and online payment.</dd></div>
-          <div><dt>My part</dt><dd>Design, development, search optimisation, page speed and advertising.</dd></div>
-        </dl>
-      </div>
-      <figure><div class="shot"><img src="assets/siraat.webp" width="1374" height="745" alt="Home page of Siraat-e-Quran, headed Learn Quran Online with Personalized One-to-One Classes" loading="lazy"></div></figure>
-    </div>
-  </div></article>
+      <article class="card" style="--n:3">
+        <div>
+          <p class="kind">Online academy</p>
+          <h3>Siraat‑e‑Quran</h3>
+          <p>The website of the online Quran academy I run. It explains the courses, brings in trial bookings and has pages for the countries our students live in.</p>
+          <dl><div><dt>My part</dt><dd>Design, development, search optimisation, page speed and advertising.</dd></div></dl>
+          <a class="go" href="https://siraatequran.com">Visit siraatequran.com<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <figure><div class="shot"><img src="assets/siraat.webp" width="1374" height="745" alt="Home page of Siraat-e-Quran, headed Learn Quran Online with Personalized One-to-One Classes" loading="lazy"></div></figure>
+      </article>
 
-  <article class="case pink"><div class="wrap">
-    <div class="case-grid">
-      <div>
-        <p class="kind">Governance, risk and compliance</p>
-        <h3>ClickGRC</h3>
-        <p>An AI-assisted compliance platform, powered by Secureism, that keeps an organisation ready for its next audit instead of rushing before it.</p>
-        <a class="go" href="https://clickgrc.com/">Visit clickgrc.com</a>
-        <dl class="facts two">
-          <div><dt>The problem</dt><dd>Each standard asks for its own proof, so teams collect the same evidence again and again in spreadsheets.</dd></div>
-          <div><dt>My part</dt><dd>Core team member. I helped build the product.</dd></div>
-        </dl>
-      </div>
-      <figure><div class="shot"><svg viewBox="0 0 600 260" role="img" aria-label="Illustration: a grid where one control satisfies several compliance frameworks">
+      <article class="card pink" style="--n:4">
+        <div>
+          <p class="kind">Governance, risk and compliance</p>
+          <h3>ClickGRC</h3>
+          <p>A compliance platform with an AI assistant, powered by Secureism. A control recorded once can answer ISO 27001, SOC 2 and GDPR together.</p>
+          <dl><div><dt>My part</dt><dd>Core team member. I helped build the product.</dd></div></dl>
+          <a class="go" href="https://clickgrc.com/">Visit clickgrc.com<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <figure><div class="shot"><svg viewBox="0 0 600 260" role="img" aria-label="Illustration: a grid where one control satisfies several compliance frameworks">
           <g fill="none" stroke="#1a2580" stroke-width="2.5"><path d="M60 30h480M60 80h480M60 130h480M60 180h480M60 230h480"/><path d="M60 30v200M156 30v200M252 30v200M348 30v200M444 30v200M540 30v200"/></g>
           <g fill="#1a2580"><path d="M157 81h95v49h-95zM253 81h95v49h-95zM349 81h95v49h-95zM445 81h95v49h-95z"/></g>
           <g fill="#f9cdd6"><path d="M157 31h95v49h-95zM349 131h95v49h-95zM445 181h95v49h-95zM253 181h95v49h-95z"/></g>
           <g stroke="#1a2580" stroke-width="5"><path d="M76 55h62M76 105h62M76 155h48M76 205h56"/></g>
           <g fill="none" stroke="#fff" stroke-width="5"><path d="M193 105l9 9 16-20M289 105l9 9 16-20M385 105l9 9 16-20M481 105l9 9 16-20"/></g>
-        </svg></div><figcaption>One control, recorded once, answers several standards. Illustration, not a product screenshot.</figcaption></figure>
-    </div>
-    <dl class="facts three">
-      <div><dt>Evidence tracker</dt><dd>Keeps controls and their proof in one place, and links one piece of evidence to ISO 27001, SOC 2 and GDPR together.</dd></div>
-      <div><dt>Audit management</dt><dd>Plans an audit from the standard’s own requirements, assigns the tasks and shows progress against the deadline.</dd></div>
-      <div><dt>Statement of Applicability</dt><dd>Lists every ISO control with its status, the reason it applies or not, and its evidence, ready to hand to an auditor.</dd></div>
-      <div><dt>Reports</dt><dd>Builds reports for one standard or several, and exports them to PDF, Excel or Word.</dd></div>
-      <div><dt>Roles and approvals</dt><dd>Controls who can see, edit or approve each section, down to a single control, with sign-off in stages.</dd></div>
-      <div><dt>AI assistant</dt><dd>Answers questions from the organisation’s own compliance data, points out gaps and suggests fixes.</dd></div>
-    </dl>
-  </div></article>
+        </svg></div><figcaption>Illustration, not a product screenshot.</figcaption></figure>
+      </article>
 
-  <article class="case"><div class="wrap">
-    <div class="case-grid flip">
-      <div>
-        <p class="kind">Cybersecurity platform</p>
-        <h3>CYFEN</h3>
-        <p>A managed security platform from Secureism, built on Elastic Security. It brings threat detection, endpoint protection and compliance dashboards together, backed by a security operations centre that works around the clock.</p>
-        <a class="go" href="https://cyfen.io/">Visit cyfen.io</a>
-        <dl class="facts two">
-          <div><dt>What the product covers</dt><dd>Extended and endpoint detection and response, threat intelligence feeds, vulnerability scanning and automated response.</dd></div>
-          <div><dt>My part</dt><dd>Core team member. I helped build the product.</dd></div>
-        </dl>
-      </div>
-      <figure><div class="shot"><svg viewBox="0 0 600 260" role="img" aria-label="Illustration: many events reach a fence, a few are held, and one is passed to an analyst">
+      <article class="card" style="--n:5">
+        <div>
+          <p class="kind">Cybersecurity platform</p>
+          <h3>CYFEN</h3>
+          <p>A managed security platform from Secureism. It brings threat detection, endpoint protection and compliance dashboards together, backed by a security operations centre that works around the clock.</p>
+          <dl><div><dt>My part</dt><dd>Core team member. I helped build the product.</dd></div></dl>
+          <ul class="tech"><li>Elastic Security</li></ul>
+          <a class="go" href="https://cyfen.io/">Visit cyfen.io<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <figure><div class="shot"><svg viewBox="0 0 600 260" role="img" aria-label="Illustration: many events reach a fence, a few are held, and one is passed to an analyst">
           <g fill="#1a2580">
             <g opacity=".45"><circle cx="40" cy="40" r="6"/><circle cx="95" cy="70" r="6"/><circle cx="60" cy="112" r="6"/><circle cx="130" cy="140" r="6"/><circle cx="45" cy="178" r="6"/><circle cx="112" cy="214" r="6"/><circle cx="165" cy="42" r="6"/><circle cx="180" cy="190" r="6"/><circle cx="185" cy="104" r="6"/></g>
             <path d="M240 20l9-12 9 12v220h-18zM276 20l9-12 9 12v220h-18zM312 20l9-12 9 12v220h-18zM348 20l9-12 9 12v220h-18z"/><path d="M226 78h154v12H226zM226 176h154v12H226z"/>
@@ -208,72 +420,274 @@
           <circle cx="267" cy="132" r="11" fill="#b3123c"/><path d="M286 132H452" stroke="#b3123c" stroke-width="3" stroke-dasharray="7 7"/>
           <rect x="456" y="92" width="112" height="80" fill="#f9cdd6" stroke="#1a2580" stroke-width="3"/><path d="M474 118h76M474 134h52M474 150h64" stroke="#1a2580" stroke-width="5"/>
         </svg></div><figcaption>Illustration, not a product screenshot.</figcaption></figure>
+      </article>
     </div>
-  </div></article>
 
-  <div class="wrap block">
-    <h2 class="sec-head">More projects</h2>
-    <ul class="arch">
-      <li><h3>Auto parts POS and ledger</h3><p>Counter sales at three price tiers, customer credit and recovery, several warehouses and a full double-entry general ledger. It shares its codebase with the first version of eHisabKitab.</p><span>CodeIgniter 3, PHP, MySQL. In use.</span></li>
-      <li><h3>SalesField</h3><p>A mobile app for field sales staff to look up customers, take orders and record payments, connected to the POS.</p><span>Flutter, Riverpod, SQLite. In development.</span></li>
-      <li><h3>AI social media studio</h3><p>Writes posts and designs images for several brands, checking each one against brand and advertising rules before a person approves it.</p><span>Python, Model Context Protocol. In use for Siraat-e-Quran.</span></li>
-      <li><h3>Family Tree</h3><p>Families build a shared tree in English and Urdu, with a revision history for each person and owner, editor and viewer roles.</p><span>Laravel API, Vue 3, TypeScript. In development.</span></li>
-      <li><h3>PSX dashboard</h3><p>A screen for stock recommendations that shows the reasons behind each one, with a watchlist and separate views for analysts and users.</p><span>Laravel 13, Tailwind. Prototype on sample data.</span></li>
-      <li><h3>Email account panel</h3><p>A small internal tool to create, list and forward company email accounts without opening the hosting panel.</p><span>PHP, cPanel API. Internal tool.</span></li>
-    </ul>
+    <div class="more">
+      <h2 class="h2 reveal">Also on the workbench</h2>
+      <ul>
+        <li class="reveal"><h3>Auto parts POS and ledger</h3><p>Counter sales at three price tiers, customer credit, several warehouses and a full general ledger.</p><span>CodeIgniter 3, PHP, MySQL. In use.</span></li>
+        <li class="reveal"><h3>SalesField</h3><p>A mobile app for field sales staff to look up customers, take orders and record payments.</p><span>Flutter, Riverpod, SQLite. In development.</span></li>
+        <li class="reveal"><h3>AI social media studio</h3><p>Writes posts and designs images, checking each against brand rules before a person approves it.</p><span>Python, Model Context Protocol. In use.</span></li>
+        <li class="reveal"><h3>Family Tree</h3><p>Families build a shared tree in English and Urdu, with a revision history for each person.</p><span>Laravel API, Vue 3, TypeScript. In development.</span></li>
+        <li class="reveal"><h3>PSX dashboard</h3><p>Stock recommendations with the reasons behind each one, and a watchlist.</p><span>Laravel 13, Tailwind. Prototype on sample data.</span></li>
+        <li class="reveal"><h3>Email account panel</h3><p>Creates, lists and forwards company email accounts without opening the hosting panel.</p><span>PHP, cPanel API. Internal tool.</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
-<section id="skills" class="wrap block" aria-labelledby="s-h">
-  <h2 id="s-h" class="sec-head">What I can build for you</h2>
-  <dl class="skills">
-    <div><dt>Multi-tenant SaaS</dt><dd>One codebase, with a separate database, settings, roles and package for each customer.<em>Used in eHisabKitab POS, e-Invoicing and eMaktab</em></dd></div>
-    <div><dt>Accounting and inventory</dt><dd>Double-entry ledgers, stock by store, batches and serial numbers, instalments, payroll and reports.<em>Used in eHisabKitab POS and the auto parts POS</em></dd></div>
-    <div><dt>APIs and integrations</dt><dd>FBR Digital Invoicing, WhatsApp, Meta advertising, Google Calendar, Shopify, WooCommerce, couriers and payment gateways.<em>Used in eHisabKitab POS, eMaktab and Siraat-e-Quran</em></dd></div>
-    <div><dt>Database design</dt><dd>MySQL schemas, migrations, audit logs and reports that stay fast as the records grow.<em>Used in all of these systems</em></dd></div>
-    <div><dt>Web and mobile interfaces</dt><dd>Blade, Livewire, Alpine, Vue 3, Tailwind and Bootstrap on the web, and Flutter on phones.<em>Used in eMaktab, Family Tree and SalesField</em></dd></div>
-    <div><dt>Launch and growth</dt><dd>Hosting and deployment, page speed, search optimisation and Meta Ads, because software also has to find its users.<em>Used in eHisabKitab and Siraat-e-Quran</em></dd></div>
-  </dl>
-</section>
+<!-- SECOND PHOTO: assets/scan.webp. The beam is lined up with the red line in this picture. -->
+<section class="scan" aria-label="Why it works">
+  <div class="face"><i class="beam l"></i><i class="beam r"></i><img src="assets/scan.webp" width="864" height="1152" alt="Hammad Ali facing the camera, with a red scanner beam across the eyes" loading="lazy"></div>
+  <div class="wrap">
+  <p data-words>I build the software, and I run businesses that use it. When a report is slow or a screen confuses someone, I hear about it from the shopkeeper or the teacher. Then I fix it.</p>
+</div></section>
 
-<section class="wrap block" aria-labelledby="h-h">
-  <h2 id="h-h" class="sec-head">How I work</h2>
-  <ul class="how">
-    <li><h3>Keep every customer’s data apart</h3><p>Each business gets its own database, which keeps one customer’s records separate from the next.</p></li>
-    <li><h3>Say why something failed</h3><p>When an invoice or booking is refused, the reason is saved in plain view so staff can fix it and send it again.</p></li>
-    <li><h3>When unsure, stop</h3><p>If the system cannot tell whether a message went through, it holds and logs it instead of sending it twice.</p></li>
-    <li><h3>Extend before rebuilding</h3><p>People rely on running software every day. I add to it in small steps that can be checked and undone.</p></li>
-  </ul>
-</section>
-
-<section id="about" class="wrap block" aria-labelledby="a-h">
-  <div class="about">
-    <img src="assets/hammad.webp" width="355" height="355" alt="Hammad Ali" loading="lazy">
-    <div>
-      <h2 id="a-h">About me</h2>
-      <p class="lead">I build software and I also run the businesses that use it, so I see what happens after launch.</p>
-      <p>I run eHisabKitab, a business software brand, and Siraat-e-Quran, an online Quran academy teaching since 2020. When a report is slow or a screen confuses someone, I hear about it from the shopkeeper or the teacher, and I am the one who fixes it.</p>
-      <dl class="jobs">
-        <div><dt>eHisabKitab</dt><dd>I lead development of the POS, the e-invoicing app and the website, and run its marketing.</dd></div>
-        <div><dt>Siraat-e-Quran</dt><dd>I run the academy and build its website and management system.</dd></div>
-        <div><dt>CYFEN and ClickGRC</dt><dd>Core team member on a cybersecurity platform and a compliance platform.</dd></div>
-      </dl>
-    </div>
+<section class="about wrap" id="about" aria-labelledby="a-h">
+  <div class="reveal">
+    <h2 class="h2" id="a-h">Where I work</h2>
+    <dl>
+      <div><dt>eHisabKitab</dt><dd>I lead development of the POS, the invoicing app and the website, and run its marketing.</dd></div>
+      <div><dt>Siraat‑e‑Quran</dt><dd>I run the academy, teaching online since 2020, and build its website and management system.</dd></div>
+      <div><dt>CYFEN and ClickGRC</dt><dd>Core team member on a cybersecurity platform and a compliance platform.</dd></div>
+    </dl>
+  </div>
+  <div class="skills reveal">
+    <h2 class="h2">What I can build for you</h2>
+    <dl>
+      <div><dt>SaaS for many customers</dt><dd>One codebase, with a separate database, settings and roles for each customer.</dd></div>
+      <div><dt>Accounting and inventory</dt><dd>Balanced ledgers, stock by store, batches, instalments, payroll and reports.</dd></div>
+      <div><dt>Integrations</dt><dd>FBR Digital Invoicing, WhatsApp, Meta, Google Calendar, Shopify, couriers and payment gateways.</dd></div>
+      <div><dt>Database design</dt><dd>MySQL schemas, audit logs and reports that stay fast as the records grow.</dd></div>
+      <div><dt>Web and mobile screens</dt><dd>Blade, Livewire, Alpine, Vue 3 and Tailwind on the web, and Flutter on phones.</dd></div>
+      <div><dt>Launch and growth</dt><dd>Hosting, page speed, search optimisation and Meta Ads.</dd></div>
+    </dl>
   </div>
 </section>
 </main>
 
-<section id="contact" class="contact" aria-labelledby="c-h"><div class="wrap">
-  <h2 id="c-h">Tell me what you need to run.</h2>
-  <p class="ask">Describe the business, what you use today and where it breaks. I’ll tell you how I would approach it.</p>
-  <ul class="big">
-    <li><a href="mailto:hammadraja2003@gmail.com">hammadraja2003@gmail.com</a></li>
-    <li><a href="tel:+923005325195">Call +92 300 532 5195</a></li>
-    <li><a href="https://wa.me/923005325195">WhatsApp me</a></li>
-    <li><a href="https://github.com/hammadraja2003">GitHub</a></li>
-    <li><a href="https://twitter.com/hammadali2003">X</a></li>
+<section class="contact on-ink" id="contact" aria-labelledby="c-h"><div class="wrap">
+  <h2 class="h2" id="c-h">What is still on paper in your business?</h2>
+  <p class="lead">Describe what you use today and where it breaks. I’ll tell you how I would approach it.</p>
+  <a class="btn" href="mailto:hammadraja2003@gmail.com">Email me about it<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+
+  <!-- SOCIAL LINKS: icons only, so keep the aria-label for screen readers.
+       To add LinkedIn, take the line below out of this comment and put in your address:
+       <li><a href="https://www.linkedin.com/in/YOUR-NAME" aria-label="LinkedIn" title="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+       Other icons: phosphoricons.com. Paste the path as a new <symbol> at the top of the page. -->
+  <ul class="social">
+    <li><a href="https://github.com/hammadraja2003" aria-label="GitHub" title="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a></li>
+    <li><a href="https://twitter.com/hammadali2003" aria-label="X" title="X"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></a></li>
+    <li><a href="https://wa.me/923005325195" aria-label="WhatsApp" title="WhatsApp"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></a></li>
+    <li><a href="tel:+923005325195" aria-label="Phone" title="Phone"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></a></li>
   </ul>
-  <footer><p>Hammad Ali, Islamabad, Pakistan</p><a href="#main">Back to top</a></footer>
+  <footer><p>Hammad Ali, Islamabad, Pakistan</p><a href="#top">Back to top</a></footer>
 </div></section>
+
+<script>
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const smooth = t => t * t * (3 - 2 * t);
+  const mix = (a, b, t) => a + (b - a) * t;
+
+  /* ---------- Menu ---------- */
+  const nav = document.querySelector('.nav'), toggle = nav.querySelector('.toggle');
+  const setMenu = open => {
+    nav.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); toggle.focus(); }
+  });
+  matchMedia('(min-width:768px)').addEventListener('change', () => setMenu(false));
+
+  /* Mark the section that crosses the middle of the screen */
+  const here = new IntersectionObserver(es => es.forEach(e => {
+    const a = nav.querySelector(`.links a[href="#${e.target.id}"]`);
+    if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+  }), { rootMargin: '-50% 0px -50% 0px' });
+  ['story', 'projects', 'about', 'contact'].forEach(id => here.observe(document.getElementById(id)));
+
+  /* ---------- Reveals ---------- */
+  const once = (els, cls, rootMargin) => {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      // also show anything already scrolled past, for example after a jump link
+      if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add(cls); io.unobserve(e.target); }
+    }), { rootMargin });
+    els.forEach(el => io.observe(el));
+  };
+  once($$('.reveal'), 'in', '0px 0px -10% 0px');
+  once($$('.face'), 'in', '0px 0px -40% 0px');
+
+  const tag = document.querySelector('[data-words]');
+  tag.innerHTML = tag.textContent.trim().split(/\s+/).map((w, i) => `<span class="word" style="transition-delay:${i % 6 * 60}ms">${w}</span>`).join(' ');
+  if (calm) $$('.word').forEach(w => w.classList.add('on'));
+  else once($$('.word'), 'on', '0px 0px -38% 0px');
+
+  /* ---------- The paper slips ----------
+     Every slip has one resting place per chapter. Scrolling moves it from one to the next. */
+  const stage = document.querySelector('.stage'), canvas = stage.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  const acts = $$('.act', stage), texts = acts.slice(1).map(a => a.firstElementChild);
+  const COLORS = ['#ffffff', '#fbe58a', '#f9cdd6', '#c6e8d3'];
+  let W, H, wide, slips = [], anchors = [], box, labels = [], born = performance.now(), running = false;
+  const mouse = { x: -999, y: -999 };
+
+  // Seeded random numbers, so the layout is the same after every resize
+  const random = seed => () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+
+  function build() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = canvas.clientWidth; H = canvas.clientHeight; wide = W >= 900;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    canvas._dpr = dpr;
+
+    // The part of the screen where the shapes form: right side, or top on phones
+    const side = Math.max(0, (W - 1440) / 2);
+    box = wide ? { x: W * .48, y: H * .2, w: W * .52 - side - 80, h: H * .62 } : { x: 24, y: 128, w: W - 48, h: H * .36 };
+
+    const r = random(7), per = wide ? 90 : 60, total = per * 4;
+    const gap = wide ? 32 : 12;
+
+    // Ledger: four copies side by side, rows lined up
+    const cols = 5, rows = per / cols, lw = (box.w - gap * 3) / 4;
+    // Rooms: a grid of small ledgers
+    const nx = 3, ny = 3, rw = (box.w - gap * (nx - 1)) / nx, rh = (box.h - gap * (ny - 1)) / ny;
+    const each = Math.ceil(total / (nx * ny)), rc = 5, rr = Math.ceil(each / rc);
+    // Timetable: seven days, with some free hours
+    const hours = 8, dw = box.w / 7, dh = box.h / hours, slots = [];
+    for (let d = 0; d < 7; d++) for (let h = 0; h < hours; h++) if (r() < .62) slots.push([d, h]);
+
+    slips = Array.from({ length: total }, (_, i) => {
+      const c = i % 4, k = Math.floor(i / 4), depth = r();
+      const s = (wide ? 12 : 9) + depth * depth * (wide ? 44 : 26);
+      const loose = { x: r() * W, y: r() * H, w: s, h: s * 1.3, a: (r() - .5) * 2.4, o: .35 + depth * .65 };
+      // keep the reading area calm: fewer, smaller, fainter slips behind the headline
+      if (wide ? loose.x < W * .56 && loose.y > H * .16 && loose.y < H * .84 : loose.y > H * .1) { loose.w *= .5; loose.h *= .5; loose.o *= .22; }
+
+      // Piles: one colour each. White slips are the lost ones in between.
+      const g = () => (r() + r() + r() - 1.5) / 1.5, pw = wide ? 44 : 26;
+      const pile = c
+        ? { x: box.x + box.w * (c - .5) / 3 + g() * box.w * .1, y: box.y + box.h * .52 + g() * box.h * .24, w: pw, h: pw * 1.3, a: g() * 1.1, o: 1 }
+        : { x: box.x + r() * box.w, y: box.y + r() * box.h, w: pw * .5, h: pw * .65, a: (r() - .5) * 3, o: .5 };
+
+      const cw = lw / cols, ch = box.h / rows;
+      const ledger = { x: box.x + c * (lw + gap) + (k % cols + .5) * cw, y: box.y + (Math.floor(k / cols) + .5) * ch, w: cw - 3, h: ch * .62, a: 0, o: 1 };
+
+      const room = i % (nx * ny), seat = Math.floor(i / (nx * ny)), p = wide ? 12 : 6;
+      const sw = (rw - p * 2) / rc, sh = (rh - p * 2) / rr;
+      const rooms = { x: box.x + room % nx * (rw + gap) + p + (seat % rc + .5) * sw, y: box.y + Math.floor(room / nx) * (rh + gap) + p + (Math.floor(seat / rc) + .5) * sh, w: sw - 3, h: sh * .66, a: 0, o: 1 };
+
+      // the colour of a slot follows the colour of the slips sent to it
+      const mine = slots.filter((_, j) => j % 4 === c), [d, h] = mine[k % mine.length];
+      const table = { x: box.x + (d + .5) * dw, y: box.y + (h + .5) * dh, w: dw - (wide ? 8 : 4), h: dh - (wide ? 8 : 4), a: 0, o: 1 };
+
+      return { c, at: [loose, pile, ledger, rooms, table], lag: r() * .35, ph: r() * 6.28, sp: .4 + r() * .8, depth, ox: 0, oy: 0 };
+    });
+    slips.sort((a, b) => a.depth - b.depth);
+
+    const mid = (i, n, w) => box.x + w * i + w / 2;
+    labels = [
+      [], ['Stock', 'Credit', 'Tax'].map((t, i) => [t, mid(i, 3, box.w / 3)]),
+      ['Bill', 'Stock', 'Ledger', 'Tax'].map((t, i) => [t, box.x + i * (lw + gap) + lw / 2]),
+      [], ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((t, i) => [t, mid(i, 7, dw)])
+    ];
+    canvas._rooms = Array.from({ length: nx * ny }, (_, i) => [box.x + i % nx * (rw + gap), box.y + Math.floor(i / nx) * (rh + gap), rw, rh]);
+    const top = stage.getBoundingClientRect().top;
+    anchors = acts.map(a => { const b = a.getBoundingClientRect(); return b.top - top + b.height / 2; });
+    // on phones the text sits at the bottom of its step, so measure from the text itself
+    if (!wide) texts.forEach((t, i) => { const b = t.getBoundingClientRect(); anchors[i + 1] = b.top - top + b.height / 2 - H * .2; });
+  }
+
+  function draw(now) {
+    const rect = stage.getBoundingClientRect(), y = H / 2 - rect.top;
+    // pos: 0 is the hero, 1 to 4 are the chapters, fractions are the way between
+    let i = 0;
+    while (i < anchors.length - 2 && y > anchors[i + 1]) i++;
+    const raw = clamp((y - anchors[i]) / (anchors[i + 1] - anchors[i]));
+    const t = calm ? Math.round(raw) : clamp((raw - .2) / .6);
+
+    texts.forEach((el, n) => {
+      const d = Math.abs(i + raw - (n + 1));
+      el.style.opacity = n === texts.length - 1 && i + raw >= n + 1 ? 1 : clamp(1.9 - d * 3.4);
+    });
+
+    const D = canvas._dpr, time = now / 1000, intro = calm ? 1 : clamp((now - born) / 1900);
+    ctx.setTransform(D, 0, 0, D, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    // outlines of the rooms, and the labels
+    const show = n => clamp(1 - Math.abs(i + t - n) * 3);
+    if (show(3)) {
+      ctx.globalAlpha = show(3) * .5; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5;
+      canvas._rooms.forEach(b => { ctx.beginPath(); ctx.roundRect(...b, 8); ctx.stroke(); });
+    }
+    ctx.font = `600 ${wide ? 16 : 12}px Archivo, sans-serif`; ctx.textAlign = 'center'; ctx.fillStyle = '#fff';
+    labels.forEach((set, n) => { if (set.length && show(n)) { ctx.globalAlpha = show(n); set.forEach(([s, x]) => ctx.fillText(s, x, box.y - 16)); } });
+
+    for (const s of slips) {
+      const a = s.at[i], b = s.at[i + 1];
+      const k = calm ? t : smooth(clamp((t - s.lag) / .65));
+      const loose = i === 0 ? 1 - k : 0, arc = Math.sin(k * Math.PI);
+      let x = mix(a.x, b.x, k), yy = mix(a.y, b.y, k) - arc * 40 * (s.depth - .3), ang = mix(a.a, b.a, k) + arc * (s.lag - .17) * 3;
+      let flip = 1;
+      if (!calm) {
+        if (loose) {                                    // drifting on the air
+          x += Math.sin(time * s.sp * .5 + s.ph) * 26 * loose;
+          yy += Math.cos(time * s.sp * .4 + s.ph) * 20 * loose;
+          ang += Math.sin(time * s.sp * .45 + s.ph) * .35 * loose;
+          flip = 1 - loose * .45 * (1 + Math.sin(time * s.sp * .7 + s.ph)) * .8;
+        }
+        if (intro < 1) {                                // the opening: slips burst from the photo
+          const e = 1 - Math.pow(1 - clamp((intro - s.lag * .5) / .8), 4);
+          x = mix(wide ? W * .78 : W * .4, x, e); yy = mix(H * .5, yy, e); ang += (1 - e) * 4;
+        }
+        // the pointer pushes slips aside, and they settle back
+        const dx = x - mouse.x, dy = yy - mouse.y, dist = Math.hypot(dx, dy) || 1, push = dist < 120 ? (1 - dist / 120) * 44 : 0;
+        s.ox += (dx / dist * push - s.ox) * .1; s.oy += (dy / dist * push - s.oy) * .1;
+        x += s.ox; yy += s.oy; ang += s.ox * .008;
+      }
+      const w = mix(a.w, b.w, k), h = mix(a.h, b.h, k), cs = Math.cos(ang) * D, sn = Math.sin(ang) * D;
+      ctx.setTransform(cs, sn, -sn * flip, cs * flip, x * D, yy * D);
+      ctx.globalAlpha = mix(a.o, b.o, k);
+      ctx.fillStyle = COLORS[s.c]; ctx.fillRect(-w / 2, -h / 2, w, h);
+      if (w > 20 && h > 20) {                           // close enough to see it is a bill
+        ctx.fillStyle = 'rgba(26,37,128,.4)';
+        const l = Math.max(1, h * .045);
+        ctx.fillRect(-w * .34, -h * .3, w * .4, l * 1.6);
+        for (let q = 0; q < 3; q++) ctx.fillRect(-w * .34, -h * .08 + q * h * .14, w * (q === 2 ? .42 : .68), l);
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  const loop = now => { if (!running) return; draw(now); requestAnimationFrame(loop); };
+  // Only animate while the stage is on screen
+  new IntersectionObserver(([e]) => {
+    const was = running; running = e.isIntersecting;
+    if (running && !was) requestAnimationFrame(loop);
+  }).observe(stage);
+
+  if (matchMedia('(hover:hover)').matches) {
+    addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+    document.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
+  }
+  let lastW = 0, lastH = 0;
+  const resize = () => {
+    if (canvas.clientWidth === lastW && canvas.clientHeight === lastH) return;
+    lastW = canvas.clientWidth; lastH = canvas.clientHeight; build();
+  };
+  new ResizeObserver(resize).observe(canvas);
+  resize();
+  document.fonts.ready.then(build);   // text heights change once the font arrives
+})();
+</script>
 </body>
 </html>

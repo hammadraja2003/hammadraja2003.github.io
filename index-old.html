@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hammad Ali | Full-stack developer, Laravel and business systems</title>
+<meta name="description" content="Hammad Ali is a full-stack developer in Islamabad who builds multi-tenant business software: point of sale, tax invoicing, accounting and academy management.">
+<link rel="canonical" href="https://hammadraja2003.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hammadraja2003.github.io/">
+<meta property="og:title" content="Hammad Ali, full-stack developer">
+<meta property="og:description" content="Software for the counter, the ledger and the classroom.">
+<meta property="og:image" content="https://hammadraja2003.github.io/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1a2580">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23c6e8d3' d='M12 10h18v20H12z'/%3E%3Cpath fill='%23fbe58a' d='M7 6h18v20H7z'/%3E%3Cpath fill='%231a2580' d='M2 2h18v20H2z'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="assets/main.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Hammad Ali","jobTitle":"Full-stack developer","url":"https://hammadraja2003.github.io/","image":"https://hammadraja2003.github.io/assets/hammad.webp","address":{"@type":"PostalAddress","addressLocality":"Islamabad","addressCountry":"PK"},"sameAs":["https://github.com/hammadraja2003","https://twitter.com/hammadali2003"],"knowsAbout":["Laravel","PHP","MySQL","Multi-tenant SaaS","Point of sale","Digital invoicing"]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top">
+  <a class="name" href="#main">Hammad Ali</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul></nav>
+</header>
+
+<main id="main">
+<section class="hero wrap">
+  <h1>Software for the counter, the ledger and the classroom.</h1>
+  <div class="say">
+    <p>I’m Hammad Ali, a full-stack developer in Islamabad. I design and build multi-tenant business systems in PHP and Laravel, from the database to the screen a cashier or teacher uses all day.</p>
+    <div class="cta"><a class="btn" href="#projects">See the projects</a><a class="btn line" href="#contact">Contact me</a></div>
+  </div>
+
+  <div class="book">
+    <div class="sheet">
+      <h2 data-k="no">Bill 1042</h2><small>At the shop counter</small>
+      <ul class="rows">
+        <li><span>Air filter, 2</span><b>Rs 820</b></li>
+        <li><span>Brake pads, 1</span><b>Rs 670</b></li>
+        <li><span>Engine oil, 4</span><b>Rs 3,600</b></li>
+        <li><span>Sales tax</span><b>Rs 916</b></li>
+      </ul>
+      <div class="total"><span>Total</span><span>Rs 6,006</span></div>
+      <button class="btn" type="button" data-k="sell">Ring up this sale</button>
+    </div>
+    <div class="sheet">
+      <h2>Stock</h2><small>Every item sold leaves the shelf count</small>
+      <ul class="rows">
+        <li><span>Air filter</span><b data-k="filter">24 left</b></li>
+        <li><span>Brake pads</span><b data-k="pads">15 left</b></li>
+        <li><span>Engine oil</span><b data-k="oil">32 left</b></li>
+      </ul>
+    </div>
+    <div class="sheet">
+      <h2>Ledger</h2><small>Double entry, so both sides always balance</small>
+      <ul class="rows">
+        <li><span>Cash <i>debit</i></span><b data-k="cash">Rs 0</b></li>
+        <li><span>Sales <i>credit</i></span><b data-k="sales">Rs 0</b></li>
+        <li><span>Sales tax <i>credit</i></span><b data-k="tax">Rs 0</b></li>
+        <li><span>Cost of goods <i>debit</i></span><b data-k="cogs">Rs 0</b></li>
+        <li><span>Inventory <i>credit</i></span><b data-k="inv">Rs 0</b></li>
+      </ul>
+    </div>
+    <div class="sheet">
+      <h2>Tax invoice</h2><small>Checked first, then posted</small>
+      <ul class="rows">
+        <li><span>Invoice</span><b data-k="ino">None yet</b></li>
+        <li><span>Status</span><b data-k="status">Waiting</b></li>
+        <li><span>Posted today</span><b data-k="count">0</b></li>
+      </ul>
+    </div>
+    <span class="skip" data-k="live" aria-live="polite"></span>
+  </div>
+  <p class="note">This is the kind of system I build. Ring up the sale and watch it reach every record. The figures are made up.</p>
+</section>
+
+<section id="projects" aria-labelledby="p-h">
+  <div class="wrap sec-head">
+    <h2 id="p-h">Projects</h2>
+    <p>Six products I have built, run or worked on, then a list of the rest.</p>
+  </div>
+
+  <article class="case canary"><div class="wrap">
+    <div class="case-grid">
+      <div>
+        <p class="kind">Point of sale and business management</p>
+        <h3>eHisabKitab POS</h3>
+        <p>One browser-based system for billing, stock, accounts, staff and tax invoicing, used by auto parts shops, motorcycle showrooms, a café and a mobile accessories dealer in Pakistan.</p>
+        <a class="go" href="https://ehisabkitab.com">Visit ehisabkitab.com</a>
+      </div>
+      <figure><div class="shot"><img src="assets/ehisabkitab.webp" width="1374" height="690" alt="Home page of the eHisabKitab website, headed FBR POS software for shops, showrooms and restaurants in Pakistan" loading="lazy"></div><figcaption>The product website, which I also built.</figcaption></figure>
+    </div>
+    <dl class="facts">
+      <div><dt>The problem</dt><dd>Shops kept stock in a register, customer credit in a notebook and tax invoices somewhere else, so nothing matched at the end of the month.</dd></div>
+      <div><dt>What it does</dt><dd>Four price tiers, multi-store stock, customer and supplier ledgers, payroll, restaurant tables and kitchen, online store sync and courier booking. Sales post to FBR Digital Invoicing from the same bill.</dd></div>
+      <div><dt>My part</dt><dd>My own product. I lead its development, from the multi-tenant architecture to the modules for vehicle showrooms, manufacturing, investors, couriers and WhatsApp.</dd></div>
+      <div><dt>Built with</dt><dd>Laravel 10, PHP 8.3, MySQL with a separate database for each business, Shopify and WooCommerce, Leopards, PostEx and TCS.</dd></div>
+    </dl>
+  </div></article>
+
+  <article class="case"><div class="wrap">
+    <div class="case-grid flip">
+      <div>
+        <p class="kind">Tax and compliance</p>
+        <h3>eHisabKitab e-Invoicing</h3>
+        <p>A focused web app for businesses that only need to create sales tax invoices and post them to FBR Digital Invoicing.</p>
+        <a class="go" href="https://fbr.ehisabkitab.com">Open the sign-in page</a>
+        <dl class="facts two">
+          <div><dt>The problem</dt><dd>One wrong tax code gets an invoice rejected, and staff often cannot tell why.</dd></div>
+          <div><dt>What it does</dt><dd>Checks each invoice with FBR before posting, records the reason for any failure, and keeps an audit trail that shows if a record was altered.</dd></div>
+          <div><dt>My part</dt><dd>My own product. I develop and run it, including the setup of new businesses and their packages.</dd></div>
+          <div><dt>Built with</dt><dd>Laravel 12, MySQL, a REST API, two-factor sign-in, Tailwind and Alpine.</dd></div>
+        </dl>
+      </div>
+      <figure><div class="shot"><img src="assets/einvoicing.webp" width="1389" height="805" alt="Sign-in page of eHisabKitab e-Invoicing with a sample invoice marked as posted" loading="lazy"></div><figcaption>The live sign-in page. The invoice on it is a sample.</figcaption></figure>
+    </div>
+  </div></article>
+
+  <article class="case green"><div class="wrap">
+    <div class="case-grid">
+      <div>
+        <p class="kind">Education platform</p>
+        <h3>eMaktab, also called Q-LMS</h3>
+        <p>An academy management system that follows a student from the first enquiry to the trial class, the timetable, attendance and fees.</p>
+      </div>
+      <figure><div class="shot"><img src="assets/emaktab.webp" width="1376" height="800" alt="eMaktab sign-in page with separate tabs for staff, teachers and students" loading="lazy"></div><figcaption>Staff, teachers and students each have their own sign-in.</figcaption></figure>
+    </div>
+    <dl class="facts">
+      <div><dt>The problem</dt><dd>Online academies run on scattered WhatsApp chats, spreadsheets and meeting links, and enquiries get lost between them.</dd></div>
+      <div><dt>What it does</dt><dd>Timetables with Google Meet links, attendance, lesson progress, fee ledgers and teacher pay, next to a shared WhatsApp inbox, lead pipeline and follow-ups.</dd></div>
+      <div><dt>My part</dt><dd>I designed the system and wrote almost all of it, including the rules that decide when a message may be sent and the link to Meta’s advertising API.</dd></div>
+      <div><dt>Built with</dt><dd>Laravel 13, Livewire, MySQL with a database for each academy, Google Calendar, WhatsApp and Meta APIs, automated tests and GitHub Actions.</dd></div>
+    </dl>
+  </div></article>
+
+  <article class="case"><div class="wrap">
+    <div class="case-grid flip">
+      <div>
+        <p class="kind">Online academy</p>
+        <h3>Siraat-e-Quran</h3>
+        <p>The website of the online Quran academy I run. It explains the courses, brings in trial bookings and has pages for the countries our students live in.</p>
+        <a class="go" href="https://siraatequran.com">Visit siraatequran.com</a>
+        <dl class="facts two">
+          <div><dt>What it does</dt><dd>Course and country pages, a blog with its own admin, consent-based tracking and online payment.</dd></div>
+          <div><dt>My part</dt><dd>Design, development, search optimisation, page speed and advertising.</dd></div>
+        </dl>
+      </div>
+      <figure><div class="shot"><img src="assets/siraat.webp" width="1374" height="745" alt="Home page of Siraat-e-Quran, headed Learn Quran Online with Personalized One-to-One Classes" loading="lazy"></div></figure>
+    </div>
+  </div></article>
+
+  <article class="case pink"><div class="wrap">
+    <div class="case-grid">
+      <div>
+        <p class="kind">Governance, risk and compliance</p>
+        <h3>ClickGRC</h3>
+        <p>An AI-assisted compliance platform, powered by Secureism, that keeps an organisation ready for its next audit instead of rushing before it.</p>
+        <a class="go" href="https://clickgrc.com/">Visit clickgrc.com</a>
+        <dl class="facts two">
+          <div><dt>The problem</dt><dd>Each standard asks for its own proof, so teams collect the same evidence again and again in spreadsheets.</dd></div>
+          <div><dt>My part</dt><dd>Core team member. I helped build the product.</dd></div>
+        </dl>
+      </div>
+      <figure><div class="shot"><svg viewBox="0 0 600 260" role="img" aria-label="Illustration: a grid where one control satisfies several compliance frameworks">
+          <g fill="none" stroke="#1a2580" stroke-width="2.5"><path d="M60 30h480M60 80h480M60 130h480M60 180h480M60 230h480"/><path d="M60 30v200M156 30v200M252 30v200M348 30v200M444 30v200M540 30v200"/></g>
+          <g fill="#1a2580"><path d="M157 81h95v49h-95zM253 81h95v49h-95zM349 81h95v49h-95zM445 81h95v49h-95z"/></g>
+          <g fill="#f9cdd6"><path d="M157 31h95v49h-95zM349 131h95v49h-95zM445 181h95v49h-95zM253 181h95v49h-95z"/></g>
+          <g stroke="#1a2580" stroke-width="5"><path d="M76 55h62M76 105h62M76 155h48M76 205h56"/></g>
+          <g fill="none" stroke="#fff" stroke-width="5"><path d="M193 105l9 9 16-20M289 105l9 9 16-20M385 105l9 9 16-20M481 105l9 9 16-20"/></g>
+        </svg></div><figcaption>One control, recorded once, answers several standards. Illustration, not a product screenshot.</figcaption></figure>
+    </div>
+    <dl class="facts three">
+      <div><dt>Evidence tracker</dt><dd>Keeps controls and their proof in one place, and links one piece of evidence to ISO 27001, SOC 2 and GDPR together.</dd></div>
+      <div><dt>Audit management</dt><dd>Plans an audit from the standard’s own requirements, assigns the tasks and shows progress against the deadline.</dd></div>
+      <div><dt>Statement of Applicability</dt><dd>Lists every ISO control with its status, the reason it applies or not, and its evidence, ready to hand to an auditor.</dd></div>
+      <div><dt>Reports</dt><dd>Builds reports for one standard or several, and exports them to PDF, Excel or Word.</dd></div>
+      <div><dt>Roles and approvals</dt><dd>Controls who can see, edit or approve each section, down to a single control, with sign-off in stages.</dd></div>
+      <div><dt>AI assistant</dt><dd>Answers questions from the organisation’s own compliance data, points out gaps and suggests fixes.</dd></div>
+    </dl>
+  </div></article>
+
+  <article class="case"><div class="wrap">
+    <div class="case-grid flip">
+      <div>
+        <p class="kind">Cybersecurity platform</p>
+        <h3>CYFEN</h3>
+        <p>A managed security platform from Secureism, built on Elastic Security. It brings threat detection, endpoint protection and compliance dashboards together, backed by a security operations centre that works around the clock.</p>
+        <a class="go" href="https://cyfen.io/">Visit cyfen.io</a>
+        <dl class="facts two">
+          <div><dt>What the product covers</dt><dd>Extended and endpoint detection and response, threat intelligence feeds, vulnerability scanning and automated response.</dd></div>
+          <div><dt>My part</dt><dd>Core team member. I helped build the product.</dd></div>
+        </dl>
+      </div>
+      <figure><div class="shot"><svg viewBox="0 0 600 260" role="img" aria-label="Illustration: many events reach a fence, a few are held, and one is passed to an analyst">
+          <g fill="#1a2580">
+            <g opacity=".45"><circle cx="40" cy="40" r="6"/><circle cx="95" cy="70" r="6"/><circle cx="60" cy="112" r="6"/><circle cx="130" cy="140" r="6"/><circle cx="45" cy="178" r="6"/><circle cx="112" cy="214" r="6"/><circle cx="165" cy="42" r="6"/><circle cx="180" cy="190" r="6"/><circle cx="185" cy="104" r="6"/></g>
+            <path d="M240 20l9-12 9 12v220h-18zM276 20l9-12 9 12v220h-18zM312 20l9-12 9 12v220h-18zM348 20l9-12 9 12v220h-18z"/><path d="M226 78h154v12H226zM226 176h154v12H226z"/>
+          </g>
+          <circle cx="267" cy="132" r="11" fill="#b3123c"/><path d="M286 132H452" stroke="#b3123c" stroke-width="3" stroke-dasharray="7 7"/>
+          <rect x="456" y="92" width="112" height="80" fill="#f9cdd6" stroke="#1a2580" stroke-width="3"/><path d="M474 118h76M474 134h52M474 150h64" stroke="#1a2580" stroke-width="5"/>
+        </svg></div><figcaption>Illustration, not a product screenshot.</figcaption></figure>
+    </div>
+  </div></article>
+
+  <div class="wrap block">
+    <h2 class="sec-head">More projects</h2>
+    <ul class="arch">
+      <li><h3>Auto parts POS and ledger</h3><p>Counter sales at three price tiers, customer credit and recovery, several warehouses and a full double-entry general ledger. It shares its codebase with the first version of eHisabKitab.</p><span>CodeIgniter 3, PHP, MySQL. In use.</span></li>
+      <li><h3>SalesField</h3><p>A mobile app for field sales staff to look up customers, take orders and record payments, connected to the POS.</p><span>Flutter, Riverpod, SQLite. In development.</span></li>
+      <li><h3>AI social media studio</h3><p>Writes posts and designs images for several brands, checking each one against brand and advertising rules before a person approves it.</p><span>Python, Model Context Protocol. In use for Siraat-e-Quran.</span></li>
+      <li><h3>Family Tree</h3><p>Families build a shared tree in English and Urdu, with a revision history for each person and owner, editor and viewer roles.</p><span>Laravel API, Vue 3, TypeScript. In development.</span></li>
+      <li><h3>PSX dashboard</h3><p>A screen for stock recommendations that shows the reasons behind each one, with a watchlist and separate views for analysts and users.</p><span>Laravel 13, Tailwind. Prototype on sample data.</span></li>
+      <li><h3>Email account panel</h3><p>A small internal tool to create, list and forward company email accounts without opening the hosting panel.</p><span>PHP, cPanel API. Internal tool.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="skills" class="wrap block" aria-labelledby="s-h">
+  <h2 id="s-h" class="sec-head">What I can build for you</h2>
+  <dl class="skills">
+    <div><dt>Multi-tenant SaaS</dt><dd>One codebase, with a separate database, settings, roles and package for each customer.<em>Used in eHisabKitab POS, e-Invoicing and eMaktab</em></dd></div>
+    <div><dt>Accounting and inventory</dt><dd>Double-entry ledgers, stock by store, batches and serial numbers, instalments, payroll and reports.<em>Used in eHisabKitab POS and the auto parts POS</em></dd></div>
+    <div><dt>APIs and integrations</dt><dd>FBR Digital Invoicing, WhatsApp, Meta advertising, Google Calendar, Shopify, WooCommerce, couriers and payment gateways.<em>Used in eHisabKitab POS, eMaktab and Siraat-e-Quran</em></dd></div>
+    <div><dt>Database design</dt><dd>MySQL schemas, migrations, audit logs and reports that stay fast as the records grow.<em>Used in all of these systems</em></dd></div>
+    <div><dt>Web and mobile interfaces</dt><dd>Blade, Livewire, Alpine, Vue 3, Tailwind and Bootstrap on the web, and Flutter on phones.<em>Used in eMaktab, Family Tree and SalesField</em></dd></div>
+    <div><dt>Launch and growth</dt><dd>Hosting and deployment, page speed, search optimisation and Meta Ads, because software also has to find its users.<em>Used in eHisabKitab and Siraat-e-Quran</em></dd></div>
+  </dl>
+</section>
+
+<section class="wrap block" aria-labelledby="h-h">
+  <h2 id="h-h" class="sec-head">How I work</h2>
+  <ul class="how">
+    <li><h3>Keep every customer’s data apart</h3><p>Each business gets its own database, which keeps one customer’s records separate from the next.</p></li>
+    <li><h3>Say why something failed</h3><p>When an invoice or booking is refused, the reason is saved in plain view so staff can fix it and send it again.</p></li>
+    <li><h3>When unsure, stop</h3><p>If the system cannot tell whether a message went through, it holds and logs it instead of sending it twice.</p></li>
+    <li><h3>Extend before rebuilding</h3><p>People rely on running software every day. I add to it in small steps that can be checked and undone.</p></li>
+  </ul>
+</section>
+
+<section id="about" class="wrap block" aria-labelledby="a-h">
+  <div class="about">
+    <img src="assets/hammad.webp" width="355" height="355" alt="Hammad Ali" loading="lazy">
+    <div>
+      <h2 id="a-h">About me</h2>
+      <p class="lead">I build software and I also run the businesses that use it, so I see what happens after launch.</p>
+      <p>I run eHisabKitab, a business software brand, and Siraat-e-Quran, an online Quran academy teaching since 2020. When a report is slow or a screen confuses someone, I hear about it from the shopkeeper or the teacher, and I am the one who fixes it.</p>
+      <dl class="jobs">
+        <div><dt>eHisabKitab</dt><dd>I lead development of the POS, the e-invoicing app and the website, and run its marketing.</dd></div>
+        <div><dt>Siraat-e-Quran</dt><dd>I run the academy and build its website and management system.</dd></div>
+        <div><dt>CYFEN and ClickGRC</dt><dd>Core team member on a cybersecurity platform and a compliance platform.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<section id="contact" class="contact" aria-labelledby="c-h"><div class="wrap">
+  <h2 id="c-h">Tell me what you need to run.</h2>
+  <p class="ask">Describe the business, what you use today and where it breaks. I’ll tell you how I would approach it.</p>
+  <ul class="big">
+    <li><a href="mailto:hammadraja2003@gmail.com">hammadraja2003@gmail.com</a></li>
+    <li><a href="tel:+923005325195">Call +92 300 532 5195</a></li>
+    <li><a href="https://wa.me/923005325195">WhatsApp me</a></li>
+    <li><a href="https://github.com/hammadraja2003">GitHub</a></li>
+    <li><a href="https://twitter.com/hammadali2003">X</a></li>
+  </ul>
+  <footer><p>Hammad Ali, Islamabad, Pakistan</p><a href="#main">Back to top</a></footer>
+</div></section>
+</body>
+</html>
